@@ -324,6 +324,7 @@
   - [《包法利夫人》读后感](articles/read/r36.md)
   - [《吉尔伽美什》读后感](articles/read/r37.md)
   - [《三个火枪手》读后感](articles/read/r38.md)
+  - [《一个人的村庄》读后感](articles/read/r39.md)
 - 美食天地
   - [20220920饮食清单](articles/delicacy/d1.md)
   - [20221230饮食清单](articles/delicacy/d2.md)
