@@ -440,6 +440,7 @@
   - [美国：从殖民到多元的文学光谱](articles/world/w8.md)
 - 世界神话
   - [希腊神话：神谱与英雄](articles/myth/m1.md)
+  - [罗马神话：诸神、建国传说与希腊神话比较](articles/myth/m19.md)
   - [苏美尔神话：人类最古老的神话体系](articles/myth/m2.md)
   - [迦南神话：大衮、巴力与乌加里特诸神](articles/myth/m18.md)
   - [埃及神话：九柱神与永生信仰](articles/myth/m3.md)
