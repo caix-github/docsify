@@ -325,6 +325,10 @@
   - [《吉尔伽美什》读后感](articles/read/r37.md)
   - [《三个火枪手》读后感](articles/read/r38.md)
   - [《一个人的村庄》读后感](articles/read/r39.md)
+  - [《悲剧的诞生》读后感](articles/read/r40.md)
+  - [亚瑟王传说：从边境战史到文学经典](articles/read/r41.md)
+  - [《克苏鲁的呼唤》读后笔记：雕像、深海与不可知](articles/read/r42.md)
+  - [《丰乳肥臀》读后感：上官金童与“巨婴”隐喻](articles/read/r43.md)
 - 美食天地
   - [20220920饮食清单](articles/delicacy/d1.md)
   - [20221230饮食清单](articles/delicacy/d2.md)
