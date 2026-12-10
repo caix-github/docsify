@@ -16,11 +16,21 @@
   var paused = false;
   var routeKey = "";
 
-  if (!toggle || !panel || !("SpeechSynthesisUtterance" in window) || !synth) {
+  var Utterance = window.SpeechSynthesisUtterance;
+  var supported = Boolean(toggle && panel && synth && typeof Utterance === "function");
+
+  if (!supported) {
     if (toggle) {
-      toggle.disabled = true;
       toggle.title = "当前浏览器不支持听书";
       toggle.setAttribute("aria-label", "当前浏览器不支持听书");
+    }
+    if (toggle && panel) {
+      toggle.addEventListener("click", function () {
+        panel.hidden = false;
+        toggle.setAttribute("aria-expanded", "true");
+        var unsupportedStatus = document.getElementById("tts-status");
+        if (unsupportedStatus) unsupportedStatus.textContent = "当前浏览器不支持听书，请使用 Chrome 或 Safari";
+      });
     }
     console.warn("Text-to-speech: speechSynthesis is not supported.");
     return;
@@ -83,7 +93,7 @@
   }
 
   function updateVoiceOptions() {
-    var voices = synth.getVoices();
+    var voices = typeof synth.getVoices === "function" ? synth.getVoices() : [];
     var previous = voiceSelect.value;
     voiceSelect.innerHTML = '<option value="">自动选择</option>';
 
@@ -98,7 +108,7 @@
   }
 
   function chooseVoice() {
-    var voices = synth.getVoices();
+    var voices = typeof synth.getVoices === "function" ? synth.getVoices() : [];
     var selectedIndex = parseInt(voiceSelect.value, 10);
     if (!isNaN(selectedIndex) && voices[selectedIndex]) return voices[selectedIndex];
 
@@ -128,38 +138,43 @@
     segment.element.classList.add("tts-speaking");
     segment.element.scrollIntoView({ behavior: "smooth", block: "center" });
 
-    var utterance = new SpeechSynthesisUtterance(segment.text);
-    var voice = chooseVoice();
-    if (voice) utterance.voice = voice;
-    utterance.lang = voice ? voice.lang : "zh-CN";
-    utterance.rate = parseFloat(rateSelect.value) || 1;
+    try {
+      var utterance = new Utterance(segment.text);
+      var voice = chooseVoice();
+      if (voice) utterance.voice = voice;
+      utterance.lang = voice ? voice.lang : "zh-CN";
+      utterance.rate = parseFloat(rateSelect.value) || 1;
 
-    utterance.onend = function () {
-      segment.element.classList.remove("tts-speaking");
-      currentIndex += 1;
-      saveProgress();
-      if (paused) return;
-      speakCurrent();
-    };
+      utterance.onend = function () {
+        segment.element.classList.remove("tts-speaking");
+        currentIndex += 1;
+        saveProgress();
+        if (paused) return;
+        speakCurrent();
+      };
 
-    utterance.onerror = function (event) {
-      if (event.error === "canceled" || event.error === "interrupted") return;
-      console.warn("Text-to-speech: utterance failed.", event);
-      setStatus("朗读失败，请更换浏览器或音色");
-    };
+      utterance.onerror = function (event) {
+        if (event.error === "canceled" || event.error === "interrupted") return;
+        console.warn("Text-to-speech: utterance failed.", event);
+        setStatus("朗读失败，请更换浏览器或音色");
+      };
 
-    paused = false;
-    playButton.textContent = "Ⅱ";
-    playButton.title = "暂停";
-    playButton.setAttribute("aria-label", "暂停");
-    setStatus("正在朗读 " + (currentIndex + 1) + "/" + segments.length);
-    synth.speak(utterance);
+      paused = false;
+      playButton.textContent = "Ⅱ";
+      playButton.title = "暂停";
+      playButton.setAttribute("aria-label", "暂停");
+      setStatus("正在朗读 " + (currentIndex + 1) + "/" + segments.length);
+      synth.speak(utterance);
+    } catch (error) {
+      console.error("Text-to-speech: unable to start speech.", error);
+      setStatus("启动朗读失败，请重试或更换浏览器");
+    }
   }
 
   function play() {
     if (paused) {
       paused = false;
-      synth.resume();
+      if (typeof synth.resume === "function") synth.resume();
       playButton.textContent = "Ⅱ";
       playButton.title = "暂停";
       playButton.setAttribute("aria-label", "暂停");
@@ -172,7 +187,7 @@
   function pause() {
     if (!synth.speaking) return;
     paused = true;
-    synth.pause();
+    if (typeof synth.pause === "function") synth.pause();
     playButton.textContent = "▶";
     playButton.title = "继续";
     playButton.setAttribute("aria-label", "继续");
