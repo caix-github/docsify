@@ -91,6 +91,39 @@
     </svg>
   </button>
   <audio id="music-player-audio" preload="none" loop></audio>
+  <button id="tts-toggle" type="button" aria-label="打开听书" title="打开听书" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 9v6h4l5 4V5L8 9H4Zm12.5-.5a5 5 0 0 1 0 7m2.8-9.8a8.5 8.5 0 0 1 0 12.6" />
+    </svg>
+  </button>
+  <div id="tts-panel" aria-label="听书控制" hidden>
+    <div class="tts-panel__header">
+      <strong>听书</strong>
+      <span id="tts-status">未开始</span>
+    </div>
+    <div class="tts-panel__controls">
+      <button id="tts-prev" type="button" title="上一段" aria-label="上一段">‹</button>
+      <button id="tts-play" type="button" title="播放" aria-label="播放">▶</button>
+      <button id="tts-next" type="button" title="下一段" aria-label="下一段">›</button>
+      <button id="tts-stop" type="button" title="停止" aria-label="停止">■</button>
+    </div>
+    <label class="tts-panel__option">
+      <span>语速</span>
+      <select id="tts-rate" aria-label="朗读语速">
+        <option value="0.8">0.8×</option>
+        <option value="1" selected>1.0×</option>
+        <option value="1.25">1.25×</option>
+        <option value="1.5">1.5×</option>
+        <option value="2">2.0×</option>
+      </select>
+    </label>
+    <label class="tts-panel__option">
+      <span>音色</span>
+      <select id="tts-voice" aria-label="朗读音色">
+        <option value="">自动选择</option>
+      </select>
+    </label>
+  </div>
   <button id="fullscreen-toggle" type="button" aria-label="进入全屏" title="进入全屏" aria-pressed="false">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" />
@@ -223,5 +256,7 @@
   <script src="./js/cheer.js"></script>
   <!-- 音乐播放器 -->
   <script src="./js/music-player.js"></script>
+  <!-- 浏览器听书 -->
+  <script src="./js/text-to-speech.js"></script>
 </body>
 </html>

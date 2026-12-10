@@ -453,6 +453,7 @@
   - [印度神话：吠陀诸神与三相神](articles/myth/m6.md)
   - [澳大利亚神话：梦幻时代与彩虹之蛇](articles/myth/m7.md)
   - [北欧神话：世界树与诸神黄昏](articles/myth/m8.md)
+  - [日耳曼神话中的巨人、风暴和魔法船](articles/myth/m20.md)
   - [中国神话：上古传说与封神体系](articles/myth/m9.md)
   - [日本神话：神道与八百万神](articles/myth/m10.md)
   - [波斯神话：善恶二元论与火之信仰](articles/myth/m11.md)
