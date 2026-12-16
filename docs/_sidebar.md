@@ -488,5 +488,6 @@
   - [圣经：从创世到先知的叙事体系](articles/expand/e2.md)
   - [七宗罪与八恶念：基督教道德思想中的罪恶谱系](articles/expand/e3.md)
   - [希腊哲学家：从自然哲学到新柏拉图主义](articles/expand/e4.md)
+  - [中国历代谏官制度：从谏诤传统到台谏合流](articles/expand/e5.md)
   - [布拉格之春与米兰·昆德拉](articles/history/h10.md)
   - [西班牙内战与佛朗哥：海明威《丧钟为谁而鸣》](articles/history/h11.md)
